@@ -16,5 +16,15 @@ jobs:
       - run: npm run format:check
       - run: npm test
       - run: npm run build
+      - name: Verify static output
+        run: |
+          test -f dist/fiveup/browser/index.html
+          test ! -e dist/fiveup/server
       - run: npx playwright install --with-deps chromium
-      - run: npm run e2e
+      - name: Test production build
+        run: |
+          python3 -m http.server 4201 --bind 127.0.0.1 --directory dist/fiveup/browser &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --fail --silent --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:4201/ > /dev/null
+          FIVEUP_TEST_URL=http://127.0.0.1:4201 npm run e2e

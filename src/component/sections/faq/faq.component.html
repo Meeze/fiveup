@@ -1,0 +1,13 @@
+<section class="faq container">
+  @if (image(); as src) {
+    <div class="portrait"><img [src]="src" alt="" width="600" height="600" loading="lazy" /></div>
+  }
+  <div class="faq-accordion">
+    <p class="eyebrow">Ask 5up</p>
+    <h2>{{ heading() }}</h2>
+    @for (item of questions(); track item.id) {
+      <app-accordion [item]="item" [panelId]="idPrefix() + '-' + item.id" />
+    }
+    <ng-content />
+  </div>
+</section>

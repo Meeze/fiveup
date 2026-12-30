@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M16 16l5 5M7 10h6M10 7v6"/></symbol>
+  <symbol id="swords" viewBox="0 0 24 24"><path d="M17 14 6 3H3v3l11 11M19 12l-7 7M16 16l5 5M19 22l3-3M14.5 6.5 18 3h3v3l-4.5 4.5M7 14l-2-2M5 12l7 7M8 16l-5 5M2 19l3 3"/></symbol>
+  <symbol id="rank" viewBox="0 0 24 24"><path d="M12 2l6 8-6 7-6-7zM2 7l1 7 9 8 9-8 1-7M12 8v3"/></symbol>
+  <symbol id="youtube" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 7Q1 4.5 4 4Q12 3 20 4Q23 4.5 23 7V17Q23 19.5 20 20Q12 21 4 20Q1 19.5 1 17ZM10 8V16L17 12Z"/></symbol>
+  <symbol id="twitch" viewBox="0 0 24 24"><path fill-rule="evenodd" fill="currentColor" stroke="none" d="M5 1h18v13l-6 6h-5l-4 4H5v-4H1V5Zm1 2v13h4v4l4-4h4l3-3V3Z"/><path d="M13 7v4M17 7v4"/></symbol>
+  <symbol id="discord" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M5 4q2-1 4-1.3l.7 1.6q2.3-.4 4.6 0l.7-1.6Q17 3 19 4q4.4 6 4.2 13.6-2.7 2.2-6 3L16 18.5l2.2-1.1-.6-.5Q12 19.5 6.4 16.9l-.6.5L8 18.5l-1.2 2.1q-3.3-.8-6-3Q.6 10 5 4ZM6 12.5a2.1 2.5 0 1 0 4.2 0 2.1 2.5 0 1 0-4.2 0m7.8 0a2.1 2.5 0 1 0 4.2 0 2.1 2.5 0 1 0-4.2 0"/></symbol>
+  <symbol id="patreon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 1h3v22H2z"/><circle fill="currentColor" stroke="none" cx="15" cy="9" r="8"/></symbol>
+  <symbol id="instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path stroke-linejoin="miter" d="M3 3h5l13 18h-5zM3 21l7.5-8M14 10l6.5-7"/></symbol>
+</svg>

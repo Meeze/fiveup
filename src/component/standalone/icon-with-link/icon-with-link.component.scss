@@ -1,0 +1,11 @@
+a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--muted);
+  font-size: 1.4rem;
+  &:hover {
+    color: var(--accent);
+  }
+}

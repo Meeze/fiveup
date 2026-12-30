@@ -1,0 +1,6 @@
+<nav aria-label="Social profiles">
+  @for (link of links(); track link.label) {
+    <app-icon-with-link [link]="link" />
+  }
+  <ng-content />
+</nav>

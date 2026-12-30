@@ -1,0 +1,13 @@
+<h3>
+  <button
+    type="button"
+    class="accordion-label"
+    [aria-expanded]="expanded()"
+    [aria-controls]="panelId()"
+    (click)="toggle()"
+  >
+    <span class="arrow" aria-hidden="true"></span>
+    <span>{{ item().question }}</span>
+  </button>
+</h3>
+<div class="accordion-text" [id]="panelId()" [hidden]="!expanded()">{{ item().answer }}</div>

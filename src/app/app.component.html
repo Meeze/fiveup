@@ -1,0 +1,98 @@
+@let creator = home.creator;
+<a class="skip" href="#home">Skip to content</a>
+<app-nav [links]="home.navigation" [community]="home.discord">
+  @if (home.legalText.length) {
+    <button class="legal" type="button" (click)="impressum.open()">Impressum</button>
+  }
+</app-nav>
+<main id="home" tabindex="-1">
+  <!-- Static copy, counts and normal links need no client component instances. -->
+  @defer (on immediate; hydrate never) {
+    <app-stage [content]="home.stage" />
+    @if (home.stats.length) {
+      <app-social-counter
+        id="stats"
+        tabindex="-1"
+        [stats]="home.stats"
+        [caption]="home.statsCaption"
+      />
+    }
+    <div id="info" tabindex="-1">
+      <app-info-text [blocks]="home.media" />
+      @if (home.replay; as review) {
+        <app-replay-review [review]="review" />
+      }
+    </div>
+  }
+  <!-- Initialize the gallery controls with the page so even the first click can open the dialog. -->
+  <app-feedback id="results" tabindex="-1" [slides]="home.feedback" />
+  <app-faq
+    id="faq"
+    tabindex="-1"
+    idPrefix="home-faq"
+    image="assets/5up.webp"
+    [questions]="home.questions"
+  >
+    <p class="sign-off">
+      Still have questions?
+      <a [href]="home.discord.href" target="_blank" rel="noopener noreferrer">Ask me on Discord</a>
+    </p>
+  </app-faq>
+</main>
+<app-footer>
+  <a href="#home" aria-label="5up, back to top">
+    <img src="assets/wordmark.svg" alt="" width="87" height="28" />
+  </a>
+  <app-feed [links]="home.socialLinks">
+    @if (home.instagramPreview) {
+      <button
+        type="button"
+        class="instagram"
+        aria-label="Instagram preview"
+        (click)="instagram.open()"
+      >
+        <app-icon name="instagram" />
+      </button>
+    }
+  </app-feed>
+  <div class="credits">
+    @if (home.legalText.length) {
+      <button type="button" class="legal" (click)="impressum.open()">Impressum</button>
+    }
+    <button type="button" class="contact" (click)="contact.open()">by {{ creator.name }}</button>
+  </div>
+</app-footer>
+<app-dialog #contact [heading]="'Contact ' + creator.name">
+  <div class="contacts">
+    <a [href]="'mailto:' + creator.email">{{ creator.email }}</a>
+    <a [href]="creator.discordServer" target="_blank" rel="noopener noreferrer">Discord server</a>
+    <a [href]="creator.discordProfile" target="_blank" rel="noopener noreferrer">Discord profile</a>
+  </div>
+</app-dialog>
+<app-dialog #impressum heading="Impressum">
+  @if (home.legalNotice) {
+    <p class="notice" lang="de">{{ home.legalNotice }}</p>
+  }
+  @for (paragraph of home.legalText; track $index) {
+    <p lang="de" class="legal-text">{{ paragraph }}</p>
+  }
+</app-dialog>
+<app-dialog #instagram heading="Instagram preview">
+  @if (home.instagramPreview; as profile) {
+    <div class="profile">
+      <strong>{{ profile.handle }}</strong>
+      <p>{{ profile.bio }}</p>
+      <div class="posts">
+        @for (post of profile.posts; track post.title) {
+          <article>
+            <img [src]="post.image" loading="lazy" alt="" width="210" height="210" />
+            <div>
+              <h3>{{ post.title }}</h3>
+              <p>{{ post.caption }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  }
+</app-dialog>

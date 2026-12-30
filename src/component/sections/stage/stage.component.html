@@ -1,0 +1,27 @@
+@let stage = content();
+<section class="stage">
+  <div class="backdrop">
+    <img
+      [ngSrc]="stage.image"
+      [loaderParams]="{ mobileImage: stage.mobileImage }"
+      ngSrcset="960w, 1920w"
+      sizes="100vw"
+      alt=""
+      priority
+      fill
+    />
+  </div>
+  <div class="container">
+    <p class="eyebrow">{{ stage.eyebrow }}</p>
+    <h1>
+      {{ stage.title }}
+      <span>{{ stage.emphasis }}</span>
+    </h1>
+    <p class="intro">{{ stage.description }}</p>
+    <div class="stage-cta">
+      @for (button of stage.buttons; track button.href) {
+        <app-button [button]="button" />
+      }
+    </div>
+  </div>
+</section>

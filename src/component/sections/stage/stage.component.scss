@@ -1,0 +1,126 @@
+@use '../../../style/breakpoints' as bp;
+:host {
+  display: block;
+}
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(36rem, 45vw, 48rem);
+  padding-block: clamp(4rem, 5.5vw, 6rem);
+  overflow: clip;
+  background: #0c0b10;
+}
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  img {
+    object-fit: cover;
+    object-position: 68% 43%;
+  }
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, #09090ef5 0%, #0a090edb 24%, #100c14ad 44%, transparent 68%),
+      linear-gradient(0deg, #0d0e12d9, transparent 23%),
+      linear-gradient(180deg, #0e0b1540, transparent 35%);
+  }
+}
+.eyebrow {
+  white-space: pre-wrap;
+  letter-spacing: 0.18em;
+  margin-bottom: 1.6rem;
+}
+h1 {
+  font-size: clamp(5.25rem, 8.65vw, 9.5rem);
+  letter-spacing: -0.025em;
+  line-height: 1;
+  transform: skewX(-7deg);
+  width: fit-content;
+  margin-left: 0.035em;
+}
+h1 span {
+  display: block;
+  background: linear-gradient(160deg, #ff7851 0%, #ff4b32 66%);
+  background-clip: text;
+  color: transparent;
+  padding: 0.05em 0.04em 0.07em 0;
+}
+.intro {
+  font-size: clamp(1rem, 1.3vw, 1.23rem);
+  color: #e0dfe4;
+  line-height: 1.6;
+  max-width: min(43%, 29rem);
+  margin: 1.3rem 0 2rem;
+  text-wrap: pretty;
+}
+.stage-cta {
+  display: flex;
+  gap: 1rem;
+}
+@media (max-width: 56rem) {
+  .stage {
+    min-height: 33rem;
+    padding-block: 3.5rem;
+  }
+  h1 {
+    font-size: 9.6vw;
+  }
+  .intro {
+    max-width: 50%;
+  }
+  .stage-cta {
+    gap: 0.6rem;
+    font-size: 0.9rem;
+  }
+  .backdrop::after {
+    background:
+      linear-gradient(90deg, #09090ef2, #0a090ed1 46%, transparent 74%),
+      linear-gradient(0deg, var(--dark), transparent 40%);
+  }
+}
+@media (max-width: bp.$tablet) {
+  .stage {
+    padding-block: clamp(13rem, 59vw, 20rem) 2.25rem;
+    align-items: end;
+  }
+  .backdrop {
+    bottom: auto;
+    height: clamp(22rem, 99vw, 35rem);
+    img {
+      object-position: 86% 30%;
+    }
+    &::after {
+      background:
+        linear-gradient(0deg, #0c0b10 1%, #0c0b10b3 30%, transparent 61%),
+        linear-gradient(70deg, #0c0b10a8, transparent 58%);
+    }
+  }
+  h1 {
+    font-size: clamp(4.05rem, 17.8vw, 6rem);
+  }
+  .eyebrow {
+    font-size: 0.68rem;
+    margin-bottom: 1.05rem;
+    text-shadow: 0 1px 5px #000;
+  }
+  .intro {
+    max-width: 30rem;
+    margin: 0.9rem 0 1.5rem;
+    font-size: 0.975rem;
+  }
+  .stage-cta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 26rem;
+  }
+}
+@media (forced-colors: active) {
+  h1 span {
+    color: CanvasText;
+  }
+}

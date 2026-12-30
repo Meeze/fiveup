@@ -1,0 +1,9 @@
+<section class="container">
+  <p class="eyebrow">Learn with 5up</p>
+  <h2>Coaching & guides</h2>
+  <div class="options">
+    @for (block of blocks(); track block.button.href) {
+      <app-text-media [media]="block" />
+    }
+  </div>
+</section>

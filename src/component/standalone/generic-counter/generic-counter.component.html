@@ -1,0 +1,17 @@
+@let counter = stat();
+<div class="stat">
+  <app-icon [name]="counter.icon" />
+  <div>
+    <strong class="display">
+      {{ typeof counter.value === 'number' ? (counter.value | number: '1.0-0') : counter.value }}
+    </strong>
+    @if (counter.href; as url) {
+      <a [href]="url" target="_blank" rel="noopener noreferrer">
+        {{ counter.label }}
+        <app-icon name="arrow" />
+      </a>
+    } @else {
+      <span>{{ counter.label }}</span>
+    }
+  </div>
+</div>

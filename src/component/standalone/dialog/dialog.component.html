@@ -1,0 +1,16 @@
+<dialog
+  #dialog
+  [aria-label]="heading()"
+  (close)="closed.emit()"
+  (click)="$event.target === dialog && dialog.close()"
+>
+  <div class="panel">
+    <header>
+      <h2>{{ heading() }}</h2>
+      <button class="close" type="button" aria-label="Close dialog" (click)="dialog.close()">
+        ×
+      </button>
+    </header>
+    <ng-content />
+  </div>
+</dialog>

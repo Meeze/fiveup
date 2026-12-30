@@ -1,0 +1,8 @@
+:host {
+  display: block;
+}
+.feedback {
+  background: radial-gradient(ellipse at 85% 50%, #2b1d21, transparent 58%), #121318;
+  border-block: 1px solid var(--rule);
+  padding-block: var(--section-space);
+}

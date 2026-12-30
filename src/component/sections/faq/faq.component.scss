@@ -1,0 +1,67 @@
+:host {
+  display: block;
+  padding-top: var(--section-space);
+}
+.faq {
+  display: flex;
+  gap: 6%;
+  justify-content: center;
+  align-items: flex-start;
+}
+.faq-accordion {
+  flex: 1;
+  max-width: 50rem;
+  padding-bottom: var(--section-space);
+}
+h2 {
+  font-size: clamp(2.15rem, 3.8vw, 4.2rem);
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.portrait {
+  width: 36%;
+  position: relative;
+  isolation: isolate;
+  // The frame follows the column width, independent of the expanded answers.
+  aspect-ratio: 4 / 7;
+  min-height: 43rem;
+  mask-image: linear-gradient(black calc(100% - 3rem), transparent);
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  overflow: clip;
+  background: radial-gradient(ellipse at 50% 70%, #833528, transparent 70%);
+}
+.portrait::before {
+  content: '';
+  position: absolute;
+  inset: 18% 0 0;
+  transform: skewX(-18deg);
+  background: repeating-linear-gradient(90deg, transparent 0 14%, #ff5337aa 14% 26%);
+  mask-image: linear-gradient(145deg, transparent 5%, black 45%, transparent 80%);
+  z-index: -1;
+}
+img {
+  width: 140%;
+  max-width: none;
+  flex: none;
+}
+@media (max-width: 56rem) {
+  .faq {
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+  }
+  .faq-accordion {
+    padding-bottom: 2rem;
+    width: 100%;
+  }
+  .portrait {
+    width: min(22rem, 100%);
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+  img {
+    width: 105%;
+  }
+}

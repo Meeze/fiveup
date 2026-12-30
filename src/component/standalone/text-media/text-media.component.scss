@@ -1,0 +1,90 @@
+article {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  height: 100%;
+  padding: clamp(1.65rem, 2.4vw, 2.4rem);
+  background: linear-gradient(120deg, #17191f 30%, #222735);
+  border: 1px solid var(--rule);
+  border-radius: calc(var(--radius) * 2);
+}
+.portrait {
+  background:
+    radial-gradient(ellipse at 92% 70%, #863a32, transparent 58%),
+    linear-gradient(120deg, #19191f, #301c22);
+}
+article::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 52%;
+  background: repeating-linear-gradient(115deg, transparent 0 2.5rem, #ffffff0a 2.5rem 4rem);
+  z-index: -2;
+}
+img {
+  position: absolute;
+  width: 38%;
+  top: 50%;
+  right: -1.5%;
+  transform: translateY(-50%) rotate(-7deg);
+  border: 3px solid #ffffff24;
+  border-radius: var(--radius);
+  box-shadow: 0 1rem 3rem #0008;
+  z-index: -1;
+}
+.portrait img {
+  top: auto;
+  bottom: 0;
+  right: -2%;
+  transform: none;
+  max-height: 97%;
+  object-fit: contain;
+  object-position: bottom;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  width: min(43%, 17rem);
+}
+article > div {
+  min-height: 100%;
+  max-width: 59%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+h3 {
+  font-size: clamp(1.85rem, 2.4vw, 2.6rem);
+}
+p {
+  color: #cccbd1;
+  line-height: 1.65;
+  font-size: 0.96rem;
+  margin: 1rem 0 1.8rem;
+  flex: 1;
+}
+@media (max-width: 40rem) {
+  article {
+    padding: 1.6rem 1.35rem;
+  }
+  article > div {
+    max-width: none;
+    min-height: auto;
+  }
+  img,
+  .portrait img {
+    position: relative;
+    margin: 0 auto 1.5rem;
+    height: 9rem;
+    width: auto;
+    inset: auto;
+    transform: none;
+  }
+  .portrait img {
+    mask-image: linear-gradient(black 80%, transparent);
+  }
+  p {
+    margin: 0.75rem 0 1.4rem;
+  }
+  app-button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,8 @@
+@if (caption(); as label) {
+  <p class="caption">{{ label }}</p>
+}
+<section class="container" [aria-label]="heading()">
+  @for (stat of stats(); track stat.label) {
+    <app-generic-counter [stat]="stat" />
+  }
+</section>

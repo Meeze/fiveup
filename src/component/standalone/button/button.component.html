@@ -1,0 +1,16 @@
+@let action = button();
+<a
+  class="basic-button"
+  [class.secondary]="action.type === 'secondary'"
+  [href]="action.href"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  @if (action.icon; as icon) {
+    <app-icon [name]="icon" />
+  }
+  {{ action.label }}
+  @if (!action.icon) {
+    <app-icon name="arrow" />
+  }
+</a>

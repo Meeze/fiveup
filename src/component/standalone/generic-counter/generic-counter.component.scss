@@ -1,0 +1,55 @@
+:host {
+  display: grid;
+  place-items: center;
+}
+.stat {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.85rem, 1.45vw, 1.6rem);
+  font-size: clamp(0.8rem, 1vw, 0.94rem);
+  color: var(--muted);
+}
+.stat > app-icon {
+  color: var(--accent);
+  font-size: clamp(2rem, 2.7vw, 2.9rem);
+}
+strong {
+  display: block;
+  font-size: clamp(1.9rem, 2.55vw, 2.75rem);
+  letter-spacing: 0.015em;
+  line-height: 1.15;
+  color: var(--text-color);
+  margin-bottom: 0.22rem;
+}
+a {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  &:hover {
+    color: white;
+  }
+}
+@media (max-width: 35rem) {
+  .stat {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.45rem;
+    font-size: clamp(0.68rem, 3vw, 0.87rem);
+  }
+  .stat > app-icon {
+    font-size: 1.7rem;
+  }
+  strong {
+    font-size: 1.65rem;
+  }
+  a app-icon {
+    display: none;
+  }
+}

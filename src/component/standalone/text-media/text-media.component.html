@@ -1,0 +1,15 @@
+@let block = media();
+<article [class.portrait]="block.layout === 'portrait'">
+  <img
+    [src]="block.image.src"
+    [width]="block.image.width"
+    [height]="block.image.height"
+    alt=""
+    loading="lazy"
+  />
+  <div>
+    <h3 class="display">{{ block.title }}</h3>
+    <p>{{ block.description }}</p>
+    <app-button [button]="block.button" />
+  </div>
+</article>

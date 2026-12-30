@@ -1,0 +1,16 @@
+@let replay = review();
+<section class="container">
+  <header>
+    <h2 class="eyebrow">{{ replay.label }}</h2>
+    <span>{{ replay.title }}</span>
+  </header>
+  <ol>
+    @for (moment of replay.moments; track moment.time) {
+      <li>
+        <span class="time">{{ moment.time }}</span>
+        <h3>{{ moment.title }}</h3>
+        <p>{{ moment.note }}</p>
+      </li>
+    }
+  </ol>
+</section>

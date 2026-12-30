@@ -1,0 +1,47 @@
+:host {
+  display: block;
+  border-bottom: 1px solid var(--rule);
+}
+.accordion-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  padding: 1.35rem 0;
+  gap: 1rem;
+  font-size: clamp(1rem, 1.26vw, 1.2rem);
+  font-weight: 580;
+  line-height: 1.4;
+  &:hover,
+  &[aria-expanded='true'] {
+    color: var(--accent);
+  }
+}
+.arrow {
+  position: relative;
+  order: 1;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+.arrow::after,
+.arrow::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: currentColor;
+  transition: transform 0.2s;
+}
+[aria-expanded='false'] .arrow::after {
+  transform: rotate(90deg);
+}
+.accordion-text {
+  padding: 0 2rem 1.4rem 0;
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 70ch;
+}

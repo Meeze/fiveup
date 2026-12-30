@@ -1,0 +1,72 @@
+@if (current(); as slide) {
+  <div
+    class="gallery"
+    role="group"
+    aria-label="Image gallery"
+    aria-roledescription="carousel"
+    (mouseenter)="hovered.set(true)"
+    (mouseleave)="hovered.set(false)"
+    (keydown.arrowleft)="move(-1); $event.preventDefault()"
+    (keydown.arrowright)="move(1); $event.preventDefault()"
+    (touchstart)="startSwipe($event)"
+    (touchend)="endSwipe($event)"
+    (touchcancel)="cancelSwipe()"
+  >
+    <div class="heading"><ng-content /></div>
+    <div class="details">
+      <div [aria-live]="playing() ? 'off' : 'polite'" aria-atomic="true">
+        <h3>{{ slide.title }}</h3>
+        @if (slide.description) {
+          <p>{{ slide.description }}</p>
+        }
+      </div>
+      <div class="toolbar">
+        <ng-container [ngTemplateOutlet]="controls" />
+        @if (slides().length > 1) {
+          <button
+            type="button"
+            class="play"
+            [title]="paused() ? 'Play slideshow' : 'Pause slideshow'"
+            (click)="togglePlayback()"
+          >
+            <app-icon [name]="paused() ? 'play' : 'pause'" />
+            <span class="sr-only">{{ paused() ? 'Play' : 'Pause' }} slideshow</span>
+          </button>
+        }
+      </div>
+    </div>
+    <button
+      type="button"
+      #preview
+      class="preview"
+      [aria-label]="'Enlarge image – ' + slide.alt"
+      (focus)="paused.set(true)"
+      (click)="viewing.set(true); lightbox.open()"
+    >
+      <img [src]="slide.src" [alt]="slide.alt" loading="lazy" />
+      <span class="zoom"><app-icon name="zoom" /></span>
+    </button>
+    <app-dialog #lightbox [heading]="slide.title" (closed)="viewing.set(false)">
+      <img loading="lazy" class="enlarged" [src]="slide.src" [alt]="slide.alt" />
+      <ng-container [ngTemplateOutlet]="controls" />
+    </app-dialog>
+  </div>
+}
+<ng-template #controls>
+  @if (slides().length > 1) {
+    <div class="controls">
+      <button
+        type="button"
+        aria-label="Previous image"
+        (focus)="paused.set(true)"
+        (click)="move(-1)"
+      >
+        <app-icon name="left" />
+      </button>
+      <span>{{ index() + 1 }} / {{ slides().length }}</span>
+      <button type="button" aria-label="Next image" (focus)="paused.set(true)" (click)="move(1)">
+        <app-icon name="right" />
+      </button>
+    </div>
+  }
+</ng-template>

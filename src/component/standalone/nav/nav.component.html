@@ -1,0 +1,20 @@
+<nav aria-label="Main">
+  <div class="container">
+    <a class="brand" href="#home" aria-label="5up home">
+      <img src="assets/wordmark.svg" alt="" width="105" height="34" />
+    </a>
+    <div class="links">
+      @for (link of links(); track link.href) {
+        <a [href]="link.href" [aria-current]="active() === link.href ? 'location' : null">
+          {{ link.label }}
+        </a>
+      }
+      <ng-content />
+    </div>
+    <a class="community" [href]="community().href" target="_blank" rel="noopener noreferrer">
+      <app-icon [name]="community().icon" />
+      Join {{ community().label }}
+      <app-icon name="arrow" />
+    </a>
+  </div>
+</nav>
